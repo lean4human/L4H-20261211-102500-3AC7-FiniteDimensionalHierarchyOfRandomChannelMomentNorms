@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102500-3AC7-FiniteDimensionalHierarchyOfRandomChannelMomentNorms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of positive integers $d,d_E,t,k$, take the system $H=\\mathbb C^d$ and environment $E=\\mathbb C^{d_E}$. Consider three ensembles of channels on $H$.\n\n- The Haar ensemble consists of $X\\mapsto VXV^\\dagger$, with $V$ drawn from Haar probability measure on $\\mathrm{U}(H)$.\n- The channel-Haar ensemble consists of the channels\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right],$$\n  with $U$ drawn from Haar probability measure on $\\mathrm{U}(H\\otimes E)$ and $|0\\rangle$ the first basis vector of $E$.\n- The Depolarize ensemble consists of the single channel $D_d(X)=\\operatorname{Tr}(X)I_d/d$ with probability one.\n\nWrite $M_{\\mathrm H}^{(t)}$, $M_{\\mathrm C}^{(t)}$, and $M_{\\mathrm D}^{(t)}$ for the respective moment operators $M^{(t)}=\\mathbb E_\\Lambda[\\Lambda^{\\otimes t}]$, acting on the space of linear operators on $H^{\\otimes t}$. The finite-dimensional hierarchy conjectures that\n$$\n\\bigl\\|M_{\\mathrm D}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|(M_{\\mathrm C}^{(t)})^k\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|M_{\\mathrm H}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2 .\n$$",
+          "title": "Finite-dimensional hierarchy of Haar, channel-Haar, and depolarizing moment norms",
+          "value": "The hierarchy asks whether channel-Haar moments after any positive number of independent layers stay between the depolarizing and Haar benchmarks at every finite system and environment dimension and every positive moment order."
+        },
+        "zh": {
+          "statement": "任取正整数 $d,d_E,t,k$，令系统为 $H=\\mathbb C^d$，环境为 $E=\\mathbb C^{d_E}$。考虑以下三个作用在系统 $H$ 上的信道系综。\n\n- Haar 系综由信道 $X\\mapsto VXV^\\dagger$ 构成，其中 $V$ 按 $\\mathrm{U}(H)$ 上的 Haar 概率测度抽取。\n- 信道 Haar 系综由信道\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right]$$\n  构成，其中 $U$ 按 $\\mathrm{U}(H\\otimes E)$ 上的 Haar 概率测度抽取，$|0\\rangle$ 是环境 $E$ 的第一个基向量。\n- 去极化系综仅含信道 $D_d(X)=\\operatorname{Tr}(X)I_d/d$，抽取概率为一。\n\n分别以 $M_{\\mathrm H}^{(t)}$、$M_{\\mathrm C}^{(t)}$ 和 $M_{\\mathrm D}^{(t)}$ 表示三个系综的矩算子 $M^{(t)}=\\mathbb E_\\Lambda[\\Lambda^{\\otimes t}]$。它们作用在 $H^{\\otimes t}$ 上的线性算子空间。有限维层级猜想为\n$$\n\\bigl\\|M_{\\mathrm D}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|(M_{\\mathrm C}^{(t)})^k\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|M_{\\mathrm H}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2 .\n$$",
+          "title": "Haar、信道 Haar 与去极化矩算子范数的有限维层级",
+          "value": "该层级询问，在任意有限系统维数和环境维数、任意正整数矩阶下，独立串接任意正整数层后的信道 Haar 矩算子范数是否始终介于去极化与 Haar 基准之间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Duschenes",
+          "Diego García-Martín",
+          "Zoë Holmes",
+          "M. Cerezo"
+        ],
+        "locator": "Appendix B, Conjecture One, page thirty-two, Equation B ninety-two and the sentence immediately following it.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the finite-dimensional hierarchy in Appendix B. They proved the Depolarize lower bound using trace preservation in Proposition One and Equation B ninety-four. Theorem One, part three, proves an asymptotic comparison.",
+        "revision": "51736466675b7fe2f8115deafb73b681d1066c40",
+        "sha256": "b81f632572e3140d19011d6d10b0f91076899bb0ebbb32927e49b7fefe369154"
+      },
+      "state": "preparing",
+      "target_digest": "9f6c4792dab7a08f6677c2831f417f9bc59f9b093a0cde63d390d276e7d76f1b"
+    }
+  }
 }
