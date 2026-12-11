@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive dimension one and first order or first layer are included, while the zero cases excluded in the statement have no obligation.",
+      "clause": "positive_domains",
+      "conclusion": "The quantified proposition ends in both hierarchy inequalities for each admitted tuple, with no large-dimension or fixed-order restriction.",
+      "definitions": "System and environment dimensions specify finite complex Hilbert spaces with basis indices Fin d and Fin e. The positive layer and order counts define matrix powers and tensor indices.",
+      "dependencies": "The domain of the moment operator is described in Sections Two and Three, and the universal scope comes from the sentence after Equation B ninety-two.",
+      "hypotheses": "The hypotheses correspond to four strict inequalities with zero. In particular the proof of positive environment dimension constructs the ancilla index zero.",
+      "nonvacuity": "For example all dimensions and counts equal to one satisfy the positivity hypotheses, and arbitrary positive tuples define the relevant finite matrix spaces.",
+      "quantifiers": "Each of the four source parameters is universally quantified over positive integers and corresponds to a natural-number binder with an explicit proof of strict positivity.",
+      "scope_and_credit": "This is the original four-author external question in Conjecture One, covering the hierarchy rather than the separate monotonicity assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction works when the order exceeds the dimension, including a one-dimensional system, without requiring an inverse permutation Gram matrix.",
+      "clause": "haar_moment",
+      "conclusion": "The resulting matrix is exactly the Haar moment and is evaluated as the rightmost benchmark in the conjunction.",
+      "definitions": "Each factor is a unitary matrix entry multiplied by the complex conjugate of the corresponding bra entry. Their product is the entry of the tensor-power conjugation superoperator.",
+      "dependencies": "Equations nineteen, thirty-three and thirty-four specify the Haar moment by a unitary tensor product and its conjugate, with the normalized Haar distribution.",
+      "hypotheses": "The same Haar-distributed unitary is used in every tensor position because the integral is outside the product. On a compact group the Haar measure normalized on the whole space is the probability distribution.",
+      "nonvacuity": "The finite tensor index and compact unitary group provide concrete entries of the matrix for every positive parameter tuple.",
+      "quantifiers": "For every positive system dimension and moment order there is one integration variable on the unitary group of the system basis.",
+      "scope_and_credit": "The original authors define this reference ensemble and its moment operator. No additional restriction from a later result is introduced.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of environment dimension one is retained and specializes the sum to the unitary Haar case. Higher environment dimensions require no additional spectral assumptions.",
+      "clause": "channel_haar_moment",
+      "conclusion": "The resulting averaged matrix is the channel-Haar moment appearing in the middle of both inequalities, before its concatenation power is taken.",
+      "definitions": "For each tensor position the sum fixes the ancilla input and identifies the two environment output indices, precisely the matrix-unit formula for the partial trace of unitary conjugation with a rank-one environment input.",
+      "dependencies": "The definition is the entrywise expansion of Equations thirty-five through thirty-seven with the fixed pure environment state and the environment partial trace.",
+      "hypotheses": "The positivity proof supplies the first basis vector of the environment. Haar invariance makes this choice equivalent to any fixed normalized pure input as in the source.",
+      "nonvacuity": "The environment sum and tensor product have finite index sets and the joint Haar integral is over a compact nonempty unitary group.",
+      "quantifiers": "The integral ranges over joint system-environment unitaries for every positive system dimension, environment dimension and order.",
+      "scope_and_credit": "This is the original channel-Haar ensemble of the four authors. Its definition agrees with the neighboring fixed TrureTuring declaration, which is only relevant to a different inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives the same inverse-power coefficient one. Positive orders are unrestricted even when there are fewer basis states than tensor positions.",
+      "clause": "depolarizing_moment",
+      "conclusion": "The deterministic tensor-power matrix is the left endpoint of the lower inequality and agrees with the rank-one depolarizing moment of the source.",
+      "definitions": "A matrix-unit input has trace one on a diagonal pair and zero otherwise. The normalized identity output contributes inverse system dimension on diagonal output entries. Tensoring gives the inverse of the system dimension raised to the moment order.",
+      "dependencies": "Equations thirty-nine through forty-one and Equation thirteen give the deterministic depolarizing action and its tensor-power moment matrix.",
+      "hypotheses": "Positivity ensures that the denominator is nonzero as a complex scalar. The diagonal conditions are equality of the complete ket and bra index functions.",
+      "nonvacuity": "The deterministic channel is a definite finite matrix and the diagonal matrix-unit formula defines every entry for each admissible dimension and order.",
+      "quantifiers": "For every positive dimension and order the depolarizing ensemble has exactly one channel, sampled with probability one.",
+      "scope_and_credit": "The reference ensemble was defined by the source authors. Their trace-preservation argument establishes the lower inequality, so this endpoint is faithfully part of the hierarchy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One layer is the first matrix power and is included. The positive convention excludes the zero-layer identity operator, in accordance with the stated channel concatenations.",
+      "clause": "moment_and_concatenation",
+      "conclusion": "The matrix power in the conjunction represents exactly the moment of independently sampled concatenated channels of the same ensemble.",
+      "definitions": "The expectation of a tensor-power channel is an entrywise integral of the product of its matrix-unit entries. Independent successive channel draws give composition of that expectation, represented by a matrix power.",
+      "dependencies": "Equations eight through eleven and Equation B one define the expectation and product rule for independent concatenations of identical ensembles.",
+      "hypotheses": "Tensor copies share the same draw, while successive channel layers are independent as explicitly stipulated on page three. The integral is outside the tensor product, and only its resulting channel-Haar matrix is raised to the layer count.",
+      "nonvacuity": "The fixed square matrix has the same ket and bra indexing on domain and codomain, so each positive natural power is well defined.",
+      "quantifiers": "Each moment order and layer count is an independently universally chosen positive natural number. A single unitary variable is shared over each tensor product.",
+      "scope_and_credit": "This clause specifies the sampling convention of the original paper. The separate monotonicity conjecture compares different layer counts and is not invoked as a premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention continues to apply to the one-dimensional case and to moment orders above system dimension because the matrix-unit basis is still orthonormal.",
+      "clause": "hilbert_schmidt_norm",
+      "conclusion": "Each call to hsNormSq yields the real, nonnegative squared Hilbert–Schmidt norm required by both comparisons.",
+      "definitions": "The tensor matrix-unit basis is orthonormal for the Hilbert–Schmidt inner product. The squared norm of an operator represented in this basis is the double sum of squared absolute values of its matrix entries, as implemented by Complex.normSq.",
+      "dependencies": "The paper gives the matrix vectorization and matrix-unit inner product on page two, the norm convention on page three, and the Hilbert–Schmidt convention in Appendix B.",
+      "hypotheses": "The same Hilbert–Schmidt convention is used for all three moments, with no normalization factor depending on system dimension or moment order.",
+      "nonvacuity": "Each norm is a finite sum of real norm squares and does not depend on choosing linearly independent permutations.",
+      "quantifiers": "The norm is computed for each matrix of each admitted positive tuple in the full finite superoperator space.",
+      "scope_and_credit": "This is the source norm for the hierarchy, recorded in the frozen assumptions and expanded in the formalization without changing its scaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted at either endpoint. In particular the first moments coincide and a trivial environment specializes to Haar, as described by Proposition One and the Haar definitions.",
+      "clause": "finite_dimensional_hierarchy",
+      "conclusion": "Equation B ninety-two gives the depolarizing norm at most the channel-Haar concatenated norm and that norm at most the Haar norm. Lean states the two weak inequalities as a conjunction.",
+      "definitions": "The expressions on the left, middle and right are the deterministic depolarizing moment, the powered channel-Haar moment and the actual Haar moment, all measured by the same squared matrix norm.",
+      "dependencies": "Conjecture One and Figure Ten identify this comparison. Proposition One, Equations forty-six and forty-eight, and Equation B ninety-four establish the lower bound for trace-preserving ensembles. Theorem One covers the asymptotic hierarchy.",
+      "hypotheses": "Only the four positivity assumptions and the specified definitions are used. The Haar and depolarizing endpoint moments need no further layer exponent since the source identifies them as projectors.",
+      "nonvacuity": "All terms are finite real norm squares, so the chain is a substantive statement for all positive tuples. The open part is the finite-dimensional upper comparison.",
+      "quantifiers": "Both bounds hold under the same universal tuple of positive dimensions, order, and number of layers. There is no additional ordering of two layer counts or two environment dimensions.",
+      "scope_and_credit": "The four original authors receive full credit for the B ninety-two conjecture. The existing fixed TrureTuring result compares two powers of the same moment and does not settle either direction of this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For example a one-dimensional system at order two has Haar moment norm square one, although two factorial equals two. This confirms why the comparison must retain the actual operator.",
+      "clause": "haar_endpoint_and_prior_credit",
+      "conclusion": "The integrated Haar moment is the actual upper endpoint in every dimension. The factorial evaluation in the asymptotic display is valid in the range given in the commutant discussion on page four. The README records the lower-bound proof attribution and the open scope of the general upper bound.",
+      "definitions": "The integrated Haar moment is an orthogonal projector onto the tensor-order commutant. Its squared Hilbert–Schmidt norm is the commutant dimension, with factorial evaluation in the range specified on page four.",
+      "dependencies": "Equation twenty-two and the prose immediately before Equation thirty supply the exact Haar norm condition. Equation B ninety-two and the following sentence together with Figure Ten specify the finite hierarchy. Equation B ninety-four establishes the lower bound.",
+      "hypotheses": "The source condition on the factorial value does not become a restriction on the conjectured inequality. The explicit Haar integral retains the correct finite-dimensional operator for every order.",
+      "nonvacuity": "The group is compact also in small dimensions and the matrix entries are defined without a factorial approximation or a nonsingular permutation Gram matrix assumption.",
+      "quantifiers": "The target uses all positive system dimensions and moment orders, including orders strictly larger than the system dimension.",
+      "scope_and_credit": "The original source provides the known lower bound and asymptotic comparison. Its separate monotonicity assertions and their existing proof records are distinct from the unresolved finite-dimensional upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e274de02cf8002a94837fd967d13071bda44492e4892d3f232ed7cbd50d3718",
+  "repository": "lean4human/L4H-20261211-102500-3AC7-FiniteDimensionalHierarchyOfRandomChannelMomentNorms",
+  "reviewer_operation": "site-review-ATSQ0yRXm3jDBf0foNGnp2hTKUFkW35knXrdRG9jKds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete original finite-dimensional hierarchy is covered by the positive parameter domains, the three reference channel moment definitions, the common tensor draw and independent layer composition conventions, the squared Hilbert–Schmidt norm, and both inequalities. The literal factorial at the end of the asymptotic display is valid only in the range given on page four. The frozen statement uses the actual Haar moment at every order, as the original hierarchy and Figure Ten require. The separately conjectured environment and concatenation monotonicity clauses in Equation B ninety-three have independent registrations and are outside this exact target. The lower bound is proved in the original paper, but no supplied fixed declaration solves the whole hierarchy.",
+  "source_digest": "b81f632572e3140d19011d6d10b0f91076899bb0ebbb32927e49b7fefe369154",
+  "target_id": "proposition"
+}
