@@ -27,6 +27,33 @@ Within a tensor power all copies share the same channel draw. The $k$ concatenat
 
 The actual Haar moment norm is used for all orders. Its square equals $t!$ when $t\le d$, by the commutant description on page four. The authors prove the Depolarize lower bound using trace preservation in Proposition One and in Equation B ninety-four. The finite-dimensional upper bound is the part left open by that argument.
 
+## Source attribution
+
+Authors: Matthew Duschenes, Diego García-Martín, Zoë Holmes, M. Cerezo
+
+Location: Appendix B, Conjecture One, page thirty-two, Equation B ninety-two and the sentence immediately following it.
+
+The four authors posed the finite-dimensional hierarchy in Appendix B. They proved the Depolarize lower bound using trace preservation in Proposition One and Equation B ninety-four. Theorem One, part three, proves an asymptotic comparison.
+
+Previous manuscript commit: `51736466675b7fe2f8115deafb73b681d1066c40`
+
+## 中文题面
+
+任取正整数 $d,d_E,t,k$，令系统为 $H=\mathbb C^d$，环境为 $E=\mathbb C^{d_E}$。考虑以下三个作用在系统 $H$ 上的信道系综。
+
+- Haar 系综由信道 $X\mapsto VXV^\dagger$ 构成，其中 $V$ 按 $\mathrm{U}(H)$ 上的 Haar 概率测度抽取。
+- 信道 Haar 系综由信道
+  $$\Lambda_U(X)=\operatorname{Tr}_E\!\left[U(X\otimes |0\rangle\langle 0|)U^\dagger\right]$$
+  构成，其中 $U$ 按 $\mathrm{U}(H\otimes E)$ 上的 Haar 概率测度抽取，$|0\rangle$ 是环境 $E$ 的第一个基向量。
+- 去极化系综仅含信道 $D_d(X)=\operatorname{Tr}(X)I_d/d$，抽取概率为一。
+
+分别以 $M_{\mathrm H}^{(t)}$、$M_{\mathrm C}^{(t)}$ 和 $M_{\mathrm D}^{(t)}$ 表示三个系综的矩算子 $M^{(t)}=\mathbb E_\Lambda[\Lambda^{\otimes t}]$。它们作用在 $H^{\otimes t}$ 上的线性算子空间。有限维层级猜想为
+$$
+\bigl\|M_{\mathrm D}^{(t)}\bigr\|_{\mathrm{HS}}^2
+\le \bigl\|(M_{\mathrm C}^{(t)})^k\bigr\|_{\mathrm{HS}}^2
+\le \bigl\|M_{\mathrm H}^{(t)}\bigr\|_{\mathrm{HS}}^2 .
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

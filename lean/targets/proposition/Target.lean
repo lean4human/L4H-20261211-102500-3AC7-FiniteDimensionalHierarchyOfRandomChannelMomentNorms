@@ -5,13 +5,15 @@ open Matrix MeasureTheory TopologicalSpace
 def wishpool_target_prop : Prop :=
   ∀ (d e t k : ℕ) (_hd : 0 < d) (he : 0 < e) (_ht : 0 < t) (_hk : 0 < k),
     let ancilla : Fin e := ⟨0, he⟩
+    let systemHaar : Measure (Matrix.unitaryGroup (Fin d) ℂ) := Measure.haar
+    let jointHaar : Measure (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := Measure.haar
     let haarMoment :
         Matrix ((Fin t → Fin d) × (Fin t → Fin d))
           ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=
       fun r c =>
         ∫ U : Matrix.unitaryGroup (Fin d) ℂ,
           (∏ s : Fin t, U.val (r.1 s) (c.1 s) * star (U.val (r.2 s) (c.2 s)))
-          ∂(Measure.haarMeasure ⊤)
+          ∂((systemHaar Set.univ)⁻¹ • systemHaar)
     let channelHaarMoment :
         Matrix ((Fin t → Fin d) × (Fin t → Fin d))
           ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=
@@ -20,7 +22,7 @@ def wishpool_target_prop : Prop :=
           (∏ s : Fin t, ∑ j : Fin e,
             U.val (r.1 s, j) (c.1 s, ancilla) *
               star (U.val (r.2 s, j) (c.2 s, ancilla)))
-          ∂(Measure.haarMeasure ⊤)
+          ∂((jointHaar Set.univ)⁻¹ • jointHaar)
     let depolarizeMoment :
         Matrix ((Fin t → Fin d) × (Fin t → Fin d))
           ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=
