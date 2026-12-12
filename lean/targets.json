@@ -24,6 +24,30 @@
           "value": "该层级询问，在任意有限系统维数和环境维数、任意正整数矩阶下，独立串接任意正整数层后的信道 Haar 矩算子范数是否始终介于去极化与 Haar 基准之间。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit system dimension, unit environment dimension, first moment and one layer are included. The physical parameters are positive. The actual Haar norm applies at every order, with its factorial evaluation valid when the order is at most the system dimension.",
+        "correspondence": {
+          "conclusion": "The mathematical conjunction retains both squared Hilbert–Schmidt inequalities in Equation B ninety-two. The depolarizing endpoint has squared norm one. The Haar endpoint is the actual norm, equal to the dimension of its commutant by Equation twenty-two. Its factorial evaluation holds when the order does not exceed the system dimension, as stated on page four.",
+          "correspondence": "The two Haar integrals divide by the corresponding full-group Haar mass. The products of matrix entries use conjugates and one draw across each tensor power. Partial trace matches the common environment output index in each factor, with the input environment index fixed. The depolarizing operator acts by its normalized trace formula. Matrix powers and the double sum of entrywise norm squares represent composition and the squared Hilbert–Schmidt norm.",
+          "definitions": "Equations eight through eleven give the twirl, moment operator, and composition under independent sampling. Equations thirty-three through forty-one give the three ensembles. In Lean the two unitary-group measures are separately normalized to total mass one, and all three operators are expressed in their matrix-unit entries.",
+          "hypotheses": "The four positive natural parameters encode positive system dimension, environment dimension, tensor order, and number of concatenations. The same sampled channel occurs in every tensor factor and independent samples occur in successive layers. Compact unitary groups carry normalized Haar probability measures.",
+          "reviewer": "site-review-61Im7uDGEXykEaZUFK844G-8fnv2WysdkouFWvjVEho",
+          "scope": "The frozen target covers the hierarchy assertion in Conjecture One. The following prose and Equation B ninety-three pose separate environment-dimension and concatenation-count monotonicity questions. In the source the lower bound follows from trace preservation, and the unrestricted finite-dimensional Haar upper bound remains conjectural.",
+          "source_statement": "The original external question is Conjecture One in Appendix B, page thirty-two of arXiv version two dated September 9, 2026. Equation B ninety-two gives the hierarchy and the next sentence explicitly conjectures it for every concatenation count, order, and system and environment dimension. Page thirty-three, Figure Ten, separately confirms that the finite-dimensional upper inequality is the intended assertion."
+        },
+        "dependencies": "The comparison uses the original equations for twirls and multiplication under independent sampling, the commutant dimension identity, the three ensemble definitions, and the hierarchy discussion in Appendix B. Lean imports Mathlib for unitary groups, Haar measure, complex integrals, finite matrices, and their norm-square sums. The replacement removes the two former top-element expressions. Formal elaboration is reserved for the server and topic CI.",
+        "domains": "All four parameters range over positive natural numbers, and the operators act on the finite-dimensional complex matrix space on the tensor power of the system Hilbert space. The finite product indices and unitary groups include every such tuple.",
+        "evidence": {
+          "audit_sha256": "cd61f2fa5a85654ca69d62ec278e29be58acda2a804711885762453e984c55f2",
+          "owner_pull_request": 2,
+          "proposal_sha256": "afa521fc230a3cbd1654bc45dd76504d21b7a5918b5cb9819dd3d24e40a495c8"
+        },
+        "nonvacuity": "All admitted positive tuples have nonempty finite matrix index types and compact unitary groups with normalized Haar measure. The canonical first environment basis vector exists by the positivity assumption, and the depolarizing denominator is nonzero.",
+        "preparer": "site-publication-67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
+        "reviewer": "site-review-61Im7uDGEXykEaZUFK844G-8fnv2WysdkouFWvjVEho",
+        "source_sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174",
+        "target_digest": "c82b3335fdc390cc2c92cf91ffbe27c2d8d18d8986e57131b4d37898cf148e8e"
+      },
       "source": {
         "authors": [
           "Matthew Duschenes",
@@ -37,7 +61,7 @@
         "revision": "67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
         "sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c82b3335fdc390cc2c92cf91ffbe27c2d8d18d8986e57131b4d37898cf148e8e"
     }
   }

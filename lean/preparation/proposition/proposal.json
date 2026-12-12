@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every choice of positive integers $d,d_E,t,k$, take the system $H=\\mathbb C^d$ and environment $E=\\mathbb C^{d_E}$. Consider three ensembles of channels on $H$.",
+      "id": "positive_domains",
+      "lean_fragment": "∀ (d e t k : ℕ) (_hd : 0 < d) (he : 0 < e) (_ht : 0 < t) (_hk : 0 < k),\n    let ancilla : Fin e := ⟨0, he⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The Haar ensemble consists of $X\\mapsto VXV^\\dagger$, with $V$ drawn from Haar probability measure on $\\mathrm{U}(H)$.",
+      "id": "haar_moment",
+      "lean_fragment": "let haarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d) ℂ,\n          (∏ s : Fin t, U.val (r.1 s) (c.1 s) * star (U.val (r.2 s) (c.2 s)))\n          ∂((systemHaar Set.univ)⁻¹ • systemHaar)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The channel-Haar ensemble consists of the channels\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right],$$\n  with $U$ drawn from Haar probability measure on $\\mathrm{U}(H\\otimes E)$ and $|0\\rangle$ the first basis vector of $E$.",
+      "id": "channel_haar_moment",
+      "lean_fragment": "let channelHaarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n          (∏ s : Fin t, ∑ j : Fin e,\n            U.val (r.1 s, j) (c.1 s, ancilla) *\n              star (U.val (r.2 s, j) (c.2 s, ancilla)))\n          ∂((jointHaar Set.univ)⁻¹ • jointHaar)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The Haar ensemble consists of $X\\mapsto VXV^\\dagger$, with $V$ drawn from Haar probability measure on $\\mathrm{U}(H)$.\n- The channel-Haar ensemble consists of the channels\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right],$$\n  with $U$ drawn from Haar probability measure on $\\mathrm{U}(H\\otimes E)$ and $|0\\rangle$ the first basis vector of $E$.",
+      "id": "haar_probability_normalization",
+      "lean_fragment": "let systemHaar : Measure (Matrix.unitaryGroup (Fin d) ℂ) := Measure.haar\n    let jointHaar : Measure (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := Measure.haar\n    let haarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d) ℂ,\n          (∏ s : Fin t, U.val (r.1 s) (c.1 s) * star (U.val (r.2 s) (c.2 s)))\n          ∂((systemHaar Set.univ)⁻¹ • systemHaar)\n    let channelHaarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n          (∏ s : Fin t, ∑ j : Fin e,\n            U.val (r.1 s, j) (c.1 s, ancilla) *\n              star (U.val (r.2 s, j) (c.2 s, ancilla)))\n          ∂((jointHaar Set.univ)⁻¹ • jointHaar)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The Depolarize ensemble consists of the single channel $D_d(X)=\\operatorname{Tr}(X)I_d/d$ with probability one.",
+      "id": "depolarizing_moment",
+      "lean_fragment": "let depolarizeMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c => if r.1 = r.2 ∧ c.1 = c.2 then ((d : ℂ) ^ t)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Within a tensor power all copies share the same channel draw. The $k$ concatenated layers are sampled independently, so their moment operator is the $k$-fold composition $(M_{\\mathrm C}^{(t)})^k$.",
+      "id": "moment_and_concatenation",
+      "lean_fragment": "let channelHaarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n          (∏ s : Fin t, ∑ j : Fin e,\n            U.val (r.1 s, j) (c.1 s, ancilla) *\n              star (U.val (r.2 s, j) (c.2 s, ancilla)))\n          ∂((jointHaar Set.univ)⁻¹ • jointHaar)\n    let depolarizeMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c => if r.1 = r.2 ∧ c.1 = c.2 then ((d : ℂ) ^ t)⁻¹ else 0\n    let hsNormSq (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n        ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n      ∑ r, ∑ c, Complex.normSq (M r c)\n    hsNormSq depolarizeMoment ≤ hsNormSq (channelHaarMoment ^ k) ∧\n      hsNormSq (channelHaarMoment ^ k) ≤ hsNormSq haarMoment",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm is the Hilbert–Schmidt norm of the superoperator, computed in an orthonormal matrix-unit basis.",
+      "id": "hilbert_schmidt_norm",
+      "lean_fragment": "let hsNormSq (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n        ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n      ∑ r, ∑ c, Complex.normSq (M r c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M_{\\mathrm H}^{(t)}$, $M_{\\mathrm C}^{(t)}$, and $M_{\\mathrm D}^{(t)}$ for the respective moment operators $M^{(t)}=\\mathbb E_\\Lambda[\\Lambda^{\\otimes t}]$, acting on the space of linear operators on $H^{\\otimes t}$. The finite-dimensional hierarchy conjectures that\n$$\n\\bigl\\|M_{\\mathrm D}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|(M_{\\mathrm C}^{(t)})^k\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|M_{\\mathrm H}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2 .\n$$",
+      "id": "finite_dimensional_hierarchy",
+      "lean_fragment": "hsNormSq depolarizeMoment ≤ hsNormSq (channelHaarMoment ^ k) ∧\n      hsNormSq (channelHaarMoment ^ k) ≤ hsNormSq haarMoment",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The actual Haar moment norm is used for all orders. Its square equals $t!$ when $t\\le d$, by the commutant description on page four. The authors prove the Depolarize lower bound using trace preservation in Proposition One and in Equation B ninety-four. The finite-dimensional upper bound is the part left open by that argument.",
+      "id": "haar_endpoint_and_prior_credit",
+      "lean_fragment": "let haarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d) ℂ,\n          (∏ s : Fin t, U.val (r.1 s) (c.1 s) * star (U.val (r.2 s) (c.2 s)))\n          ∂((systemHaar Set.univ)⁻¹ • systemHaar)\n    let channelHaarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n          (∏ s : Fin t, ∑ j : Fin e,\n            U.val (r.1 s, j) (c.1 s, ancilla) *\n              star (U.val (r.2 s, j) (c.2 s, ancilla)))\n          ∂((jointHaar Set.univ)⁻¹ • jointHaar)\n    let depolarizeMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c => if r.1 = r.2 ∧ c.1 = c.2 then ((d : ℂ) ^ t)⁻¹ else 0\n    let hsNormSq (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n        ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n      ∑ r, ∑ c, Complex.normSq (M r c)\n    hsNormSq depolarizeMoment ≤ hsNormSq (channelHaarMoment ^ k) ∧\n      hsNormSq (channelHaarMoment ^ k) ≤ hsNormSq haarMoment",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement describes all three moment operators in an orthonormal matrix-unit basis. It normalizes both Haar measures to probability measures and compares the squared norms using the actual Haar operator in every dimension and order.",
+      "credit": "Matthew Duschenes, Diego García-Martín, Zoë Holmes, and M. Cerezo posed the hierarchy in Conjecture One of Appendix B of Moments of Quantum Channel Ensembles. Their Proposition One gives the depolarizing lower bound. Their Theorem One gives an asymptotic comparison. The Trureturing refutation addresses the independent question about monotonicity with the number of layers.",
+      "motivation": "The paper asks whether the squared Hilbert–Schmidt norm of a channel-Haar moment after independent concatenations always lies between the corresponding depolarizing and Haar norms. It asks this for all positive choices of system dimension, environment dimension, moment order, and number of layers.",
+      "statement": "For every choice of positive integers $d,d_E,t,k$, take the system $H=\\mathbb C^d$ and environment $E=\\mathbb C^{d_E}$. Consider three ensembles of channels on $H$.\n\n- The Haar ensemble consists of $X\\mapsto VXV^\\dagger$, with $V$ drawn from Haar probability measure on $\\mathrm{U}(H)$.\n- The channel-Haar ensemble consists of the channels\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right],$$\n  with $U$ drawn from Haar probability measure on $\\mathrm{U}(H\\otimes E)$ and $|0\\rangle$ the first basis vector of $E$.\n- The Depolarize ensemble consists of the single channel $D_d(X)=\\operatorname{Tr}(X)I_d/d$ with probability one.\n\nWrite $M_{\\mathrm H}^{(t)}$, $M_{\\mathrm C}^{(t)}$, and $M_{\\mathrm D}^{(t)}$ for the respective moment operators $M^{(t)}=\\mathbb E_\\Lambda[\\Lambda^{\\otimes t}]$, acting on the space of linear operators on $H^{\\otimes t}$. The finite-dimensional hierarchy conjectures that\n$$\n\\bigl\\|M_{\\mathrm D}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|(M_{\\mathrm C}^{(t)})^k\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|M_{\\mathrm H}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2 .\n$$",
+      "title": "Finite-dimensional hierarchy of Haar, channel-Haar, and depolarizing moment norms"
+    },
+    "zh": {
+      "contribution": "Lean 命题用标准正交的矩阵单位基定义三个矩算子，将两个酉群上的 Haar 测度分别归一化为概率测度，并在所有维数与矩阶下使用实际的 Haar 矩算子作上界。",
+      "credit": "Matthew Duschenes、Diego García-Martín、Zoë Holmes 和 M. Cerezo 在《Moments of Quantum Channel Ensembles》附录 B 的猜想一提出该层级。原作者在命题一给出去极化下界，在定理一给出渐近比较。Trureturing 的否证对应另行提出的串接层数单调性问题。",
+      "motivation": "论文讨论任取正整数系统维数、环境维数、矩阶和串接层数时，独立串接后的信道 Haar 矩算子的平方希尔伯特–施密特范数，是否始终介于去极化与 Haar 矩算子的相应范数平方之间。",
+      "statement": "任取正整数 $d,d_E,t,k$，令系统为 $H=\\mathbb C^d$，环境为 $E=\\mathbb C^{d_E}$。考虑以下三个作用在系统 $H$ 上的信道系综。\n\n- Haar 系综由信道 $X\\mapsto VXV^\\dagger$ 构成，其中 $V$ 按 $\\mathrm{U}(H)$ 上的 Haar 概率测度抽取。\n- 信道 Haar 系综由信道\n  $$\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes |0\\rangle\\langle 0|)U^\\dagger\\right]$$\n  构成，其中 $U$ 按 $\\mathrm{U}(H\\otimes E)$ 上的 Haar 概率测度抽取，$|0\\rangle$ 是环境 $E$ 的第一个基向量。\n- 去极化系综仅含信道 $D_d(X)=\\operatorname{Tr}(X)I_d/d$，抽取概率为一。\n\n分别以 $M_{\\mathrm H}^{(t)}$、$M_{\\mathrm C}^{(t)}$ 和 $M_{\\mathrm D}^{(t)}$ 表示三个系综的矩算子 $M^{(t)}=\\mathbb E_\\Lambda[\\Lambda^{\\otimes t}]$。它们作用在 $H^{\\otimes t}$ 上的线性算子空间。有限维层级猜想为\n$$\n\\bigl\\|M_{\\mathrm D}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|(M_{\\mathrm C}^{(t)})^k\\bigr\\|_{\\mathrm{HS}}^2\n\\le \\bigl\\|M_{\\mathrm H}^{(t)}\\bigr\\|_{\\mathrm{HS}}^2 .\n$$",
+      "title": "Haar、信道 Haar 与去极化矩算子范数的有限维层级"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102500-3AC7-FiniteDimensionalHierarchyOfRandomChannelMomentNorms",
+  "review_scope": {
+    "boundary_cases": "Unit system dimension, unit environment dimension, first moment and one layer are included. The physical parameters are positive. The actual Haar norm applies at every order, with its factorial evaluation valid when the order is at most the system dimension.",
+    "correspondence": {
+      "conclusion": "The mathematical conjunction retains both squared Hilbert–Schmidt inequalities in Equation B ninety-two. The depolarizing endpoint has squared norm one. The Haar endpoint is the actual norm, equal to the dimension of its commutant by Equation twenty-two. Its factorial evaluation holds when the order does not exceed the system dimension, as stated on page four.",
+      "correspondence": "The two Haar integrals divide by the corresponding full-group Haar mass. The products of matrix entries use conjugates and one draw across each tensor power. Partial trace matches the common environment output index in each factor, with the input environment index fixed. The depolarizing operator acts by its normalized trace formula. Matrix powers and the double sum of entrywise norm squares represent composition and the squared Hilbert–Schmidt norm.",
+      "definitions": "Equations eight through eleven give the twirl, moment operator, and composition under independent sampling. Equations thirty-three through forty-one give the three ensembles. In Lean the two unitary-group measures are separately normalized to total mass one, and all three operators are expressed in their matrix-unit entries.",
+      "hypotheses": "The four positive natural parameters encode positive system dimension, environment dimension, tensor order, and number of concatenations. The same sampled channel occurs in every tensor factor and independent samples occur in successive layers. Compact unitary groups carry normalized Haar probability measures.",
+      "reviewer": "site-review-61Im7uDGEXykEaZUFK844G-8fnv2WysdkouFWvjVEho",
+      "scope": "The frozen target covers the hierarchy assertion in Conjecture One. The following prose and Equation B ninety-three pose separate environment-dimension and concatenation-count monotonicity questions. In the source the lower bound follows from trace preservation, and the unrestricted finite-dimensional Haar upper bound remains conjectural.",
+      "source_statement": "The original external question is Conjecture One in Appendix B, page thirty-two of arXiv version two dated September 9, 2026. Equation B ninety-two gives the hierarchy and the next sentence explicitly conjectures it for every concatenation count, order, and system and environment dimension. Page thirty-three, Figure Ten, separately confirms that the finite-dimensional upper inequality is the intended assertion."
+    },
+    "dependencies": "The comparison uses the original equations for twirls and multiplication under independent sampling, the commutant dimension identity, the three ensemble definitions, and the hierarchy discussion in Appendix B. Lean imports Mathlib for unitary groups, Haar measure, complex integrals, finite matrices, and their norm-square sums. The replacement removes the two former top-element expressions. Formal elaboration is reserved for the server and topic CI.",
+    "domains": "All four parameters range over positive natural numbers, and the operators act on the finite-dimensional complex matrix space on the tensor power of the system Hilbert space. The finite product indices and unitary groups include every such tuple.",
+    "nonvacuity": "All admitted positive tuples have nonempty finite matrix index types and compact unitary groups with normalized Haar measure. The canonical first environment basis vector exists by the positivity assumption, and the depolarizing denominator is nonzero.",
+    "preparer": "site-publication-67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
+    "reviewer": "site-review-61Im7uDGEXykEaZUFK844G-8fnv2WysdkouFWvjVEho",
+    "source_sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174",
+    "target_digest": "c82b3335fdc390cc2c92cf91ffbe27c2d8d18d8986e57131b4d37898cf148e8e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Duschenes",
+      "Diego García-Martín",
+      "Zoë Holmes",
+      "M. Cerezo"
+    ],
+    "locator": "Appendix B, Conjecture One, page thirty-two, Equation B ninety-two and the sentence immediately following it.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the finite-dimensional hierarchy in Appendix B. They proved the Depolarize lower bound using trace preservation in Proposition One and Equation B ninety-four. Theorem One, part three, proves an asymptotic comparison.",
+    "revision": "67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
+    "sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174"
+  },
+  "source_digest": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174",
+  "sources": {
+    "README.md": {
+      "sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MeasureTheory TopologicalSpace\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d e t k : ℕ) (_hd : 0 < d) (he : 0 < e) (_ht : 0 < t) (_hk : 0 < k),\n    let ancilla : Fin e := ⟨0, he⟩\n    let systemHaar : Measure (Matrix.unitaryGroup (Fin d) ℂ) := Measure.haar\n    let jointHaar : Measure (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := Measure.haar\n    let haarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d) ℂ,\n          (∏ s : Fin t, U.val (r.1 s) (c.1 s) * star (U.val (r.2 s) (c.2 s)))\n          ∂((systemHaar Set.univ)⁻¹ • systemHaar)\n    let channelHaarMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c =>\n        ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n          (∏ s : Fin t, ∑ j : Fin e,\n            U.val (r.1 s, j) (c.1 s, ancilla) *\n              star (U.val (r.2 s, j) (c.2 s, ancilla)))\n          ∂((jointHaar Set.univ)⁻¹ • jointHaar)\n    let depolarizeMoment :\n        Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n          ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n      fun r c => if r.1 = r.2 ∧ c.1 = c.2 then ((d : ℂ) ^ t)⁻¹ else 0\n    let hsNormSq (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n        ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n      ∑ r, ∑ c, Complex.normSq (M r c)\n    hsNormSq depolarizeMoment ≤ hsNormSq (channelHaarMoment ^ k) ∧\n      hsNormSq (channelHaarMoment ^ k) ≤ hsNormSq haarMoment\n",
+    "state": "preparing",
+    "target_digest": "c82b3335fdc390cc2c92cf91ffbe27c2d8d18d8986e57131b4d37898cf148e8e"
+  },
+  "target_id": "proposition"
+}
