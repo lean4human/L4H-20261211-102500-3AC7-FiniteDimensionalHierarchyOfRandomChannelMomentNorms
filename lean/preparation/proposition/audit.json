@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes system or environment dimension one, first moments, and a single sampled layer.",
+      "clause": "positive_domains",
+      "conclusion": "The hierarchy is required for every tuple in this domain, including finite dimensions both below and above the moment order.",
+      "definitions": "The dimensions index the finite complex system and environment bases. A tuple of system indices labels a basis vector in the tensor power.",
+      "dependencies": "Finite natural index types and complex matrices support the coordinate definitions. No large dimension or asymptotic hypothesis is used.",
+      "hypotheses": "The four positivity binders are explicit. The proof of positive environment dimension also supplies the zero indexed ancilla vector.",
+      "nonvacuity": "There are positive quadruples and both groups have an identity. In particular the first environmental basis vector exists whenever the binder is satisfied.",
+      "quantifiers": "Each of the system dimension, environment dimension, moment order, and layer count is universally quantified over the positive integers.",
+      "scope_and_credit": "The positive finite parameter scope follows the stated hierarchy in Appendix B and the concatenation setup on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral is defined when the moment order exceeds the system dimension, since it integrates the actual unitary representation.",
+      "clause": "haar_moment",
+      "conclusion": "The integral gives the system Haar moment used as the upper comparator in the hierarchy.",
+      "definitions": "The product of unitary entries with conjugated entries gives the matrix unit coefficients of the tensor power of conjugation.",
+      "dependencies": "Complex conjugation is represented by star on scalar entries, and the normalized Haar measure supplies the uniform average.",
+      "hypotheses": "The underlying distribution is Haar probability measure on the full system unitary group, with its usual topology.",
+      "nonvacuity": "The unitary group is compact and contains the identity, so the continuous entry coefficients are integrable under Haar probability.",
+      "quantifiers": "For each positive system dimension and order, the moment integral is taken over a single system unitary shared by every tensor factor.",
+      "scope_and_credit": "This is the Haar reference ensemble in Equations Thirty-three and Thirty-four of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a one dimensional environment the trace has one summand and the joint Haar conjugation reduces to system Haar conjugation.",
+      "clause": "channel_haar_moment",
+      "conclusion": "The product of traced matrix unit coefficients is averaged to produce the channel Haar moment that enters the middle of the hierarchy.",
+      "definitions": "The two joint matrix entries have the same output environment index and fixed input ancilla index. The second entry is complex conjugated.",
+      "dependencies": "Finite partial trace and tensor power coordinates implement the Stinespring construction on the system and environment.",
+      "hypotheses": "The environment dimension is positive and the joint unitary is distributed according to Haar probability. The ancilla is a fixed unit basis vector.",
+      "nonvacuity": "Every allowed environment has the prescribed ancilla, and the compact joint group gives finite integrals of the entry products.",
+      "quantifiers": "One joint unitary is sampled for all tensor factors, and the partial trace sums over the whole finite environment basis within each factor.",
+      "scope_and_credit": "Equations Thirty-five through Thirty-seven define this ensemble and explain why the fixed pure ancilla can be chosen by Haar invariance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same construction applies to dimension one and to products of finite index types of arbitrary positive dimensions.",
+      "clause": "haar_local_compactness",
+      "conclusion": "The locally compact unitary subtype provides the topological instance requested by the two declarations of Haar measure.",
+      "definitions": "The instance uses local compactness of the finite product of complex entry spaces and closedness of the subset of unitary matrices.",
+      "dependencies": "The Lean helper uses the finite function space topology and the closed subset local compactness theorem from Mathlib.",
+      "hypotheses": "Both indexing types have the required finite and decidable equality instances, and the complex matrix space carries its usual entrywise topology.",
+      "nonvacuity": "The identity matrix belongs to the unitary subgroup, so the subtype used for each Haar measure is inhabited.",
+      "quantifiers": "The local instance covers every finite matrix index type with decidable equality, including both system and joint indices.",
+      "scope_and_credit": "This helper implements the measure domain for the Haar probabilities of the original definitions. It carries no new mathematical restriction on the hierarchy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scaling uses the total mass of each separate group and remains valid when either dimension is one.",
+      "clause": "haar_probability_normalization",
+      "conclusion": "The resulting measure on each group is the Haar probability measure, by the uniqueness of the normalized invariant Haar measure.",
+      "definitions": "The chosen Haar measure is scaled by the reciprocal of its own total mass in each of the two moment integrals.",
+      "dependencies": "The local compactness instance makes Haar measure available on each subgroup. Compactness and Haar full support justify the mathematical normalization.",
+      "hypotheses": "The finite dimensional complex unitary groups are nonempty and compact. Haar measure consequently has finite strictly positive total mass.",
+      "nonvacuity": "Strictly positive finite mass ensures that the reciprocal scalar gives total mass one for both distributions.",
+      "quantifiers": "One probability normalization is applied on each of the system and joint unitary groups for every permitted pair of dimensions.",
+      "scope_and_credit": "The probability normalization implements the same Haar distributions in Equations Thirty-three through Thirty-seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one copy the scalar is the reciprocal of the dimension. At system dimension one the map is the identity on the one dimensional operator space.",
+      "clause": "depolarizing_moment",
+      "conclusion": "The diagonal condition and scalar give the deterministic tensor power of the trace to normalized identity channel.",
+      "definitions": "The matrix entries vanish unless input and output matrix units are diagonal, in which case the scalar is the inverse of the system dimension to the moment order.",
+      "dependencies": "The coordinate formula uses the trace and the normalized identity, with equality checks on the row and column index tuples.",
+      "hypotheses": "The positive system dimension ensures that the normalized identity multiplier is defined and nonzero.",
+      "nonvacuity": "Exactly the diagonal matrix units contribute, so the nonzero rank one projection has squared Hilbert–Schmidt norm one.",
+      "quantifiers": "For every positive system dimension and moment order, the depolarizing channel is taken with unit probability.",
+      "scope_and_credit": "The depolarizing reference ensemble and its moment are defined in Equations Thirty-nine through Forty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first matrix power recovers the single averaged layer, and the first tensor order recovers the ordinary averaged channel.",
+      "clause": "moment_and_concatenation",
+      "conclusion": "The exponent on the channel Haar moment represents the expected action of the independently concatenated channels.",
+      "definitions": "The product occurs inside the single channel Haar integral. The matrix exponent then gives repeated composition of the averaged layer operator.",
+      "dependencies": "The moment uses finite tensor products and integration of continuous entries. Independence yields composition of expectations as in Equation B one.",
+      "hypotheses": "The layer draws are independent with the same law. This allows the expectation of the composite operator to factor in the specified order.",
+      "nonvacuity": "The construction is defined on finite matrix spaces for all positive orders and every finite positive number of layers.",
+      "quantifiers": "At each positive moment order and layer count, tensor factors share a draw within a layer and different layers are sampled independently.",
+      "scope_and_credit": "Equations Eight through Eleven give the shared draw and independent concatenation conventions used by the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At system dimension one the superoperator has one complex entry, and the same norm formula computes its squared modulus.",
+      "clause": "hilbert_schmidt_norm",
+      "conclusion": "The summation gives the squared Hilbert–Schmidt norm of the superoperator as a real number.",
+      "definitions": "Each matrix unit is indexed by a pair of tensor basis indices, and Complex.normSq is the modulus squared of the corresponding scalar entry.",
+      "dependencies": "The coordinate computation uses the Hilbert–Schmidt inner product and the associated orthonormal matrix unit basis.",
+      "hypotheses": "Matrix units are orthonormal under the Hilbert–Schmidt inner product on the operator space.",
+      "nonvacuity": "Finite index types give finite sums. Each squared modulus is defined and nonnegative.",
+      "quantifiers": "Both the row and column sums range over all matrix units of the operator space on the full system tensor power.",
+      "scope_and_credit": "Proposition One and the hierarchy both compare squared Hilbert–Schmidt norms of moment superoperators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chain permits equality, as occurs at the upper endpoint for a one dimensional environment, and is required also at higher moment orders.",
+      "clause": "finite_dimensional_hierarchy",
+      "conclusion": "The depolarizing norm squared is at most the channel Haar power norm squared, which in turn is at most the Haar norm squared.",
+      "definitions": "The comparisons use the actual depolarizing, composed channel Haar, and actual Haar moment operators defined in the preceding bindings.",
+      "dependencies": "The two inequalities use the single moment definition and matrix composition with no imported result about their ordering.",
+      "hypotheses": "The stated domain adds neither a limit requirement nor a restriction of the moment order to below the system dimension.",
+      "nonvacuity": "All three terms are real finite sums of squared entries of matrices defined for every permitted quadruple.",
+      "quantifiers": "The two comparisons are conjoined for each positive quadruple of dimensions, moment order, and independent layer count.",
+      "scope_and_credit": "The finite hierarchy is conjectured on page thirty-two and supported numerically by Figure Ten. The two separate monotonicity questions follow in Equation B ninety-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At orders above the dimension the integral still represents the Haar endpoint. The first moment is covered by Proposition One.",
+      "clause": "haar_endpoint_and_prior_credit",
+      "conclusion": "The two inequalities include the known depolarizing lower bound and the proposed finite comparison to the actual Haar moment.",
+      "definitions": "The Haar moment projects orthogonally onto the commutant of the tensor power representation. Its squared norm equals that commutant dimension.",
+      "dependencies": "The source identifies the Haar norm in Equation Twenty-two and gives the dimension range for the factorial near Equation Thirty.",
+      "hypotheses": "The factorial evaluation uses moment order at most system dimension. The depolarizing lower estimate uses trace preservation, which passes to concatenation.",
+      "nonvacuity": "The normalized Haar projection is defined even when permutation operators become linearly dependent. The depolarizing projection remains rank one.",
+      "quantifiers": "The frozen hierarchy uses the same positive domain for both comparisons and evaluates the actual Haar operator at every order.",
+      "scope_and_credit": "The original authors prove the lower estimate in Proposition One and Equation B ninety-four, and give the asymptotic hierarchy in Theorem One, part three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf4db4b17acc840aa673078524ec9e2971bf7810d007f02e3f2346ec71b11261",
+  "repository": "lean4human/L4H-20261211-102500-3AC7-FiniteDimensionalHierarchyOfRandomChannelMomentNorms",
+  "reviewer_operation": "site-review-7FGss8wa9pAdhPn8sRasRH6vYyh50ejHE6HMaDg0r-M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page thirty-two of Appendix B states the hierarchy in Equation B ninety-two and extends the comparisons to finite dimensions in the following sentence. The three ensembles, their shared draw moments, independent layer powers, and Hilbert–Schmidt norms are all represented by the Lean coordinate definitions and two conjoined inequalities. The actual Haar endpoint agrees with the commutant description on page four and with the finite comparison in the caption to Figure Ten. The factorial evaluation applies in the range stated on page four. The two distinct monotonicity clauses in Equation B ninety-three have independent original questions and separate problem records.",
+  "source_digest": "d5fbf1da721ccccff2a4f1dc86ac3153d9618f00af445612f9b9ce68db3f8d1a",
+  "target_id": "proposition"
+}
