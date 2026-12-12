@@ -24,6 +24,30 @@
           "value": "该层级询问，在任意有限系统维数和环境维数、任意正整数矩阶下，独立串接任意正整数层后的信道 Haar 矩算子范数是否始终介于去极化与 Haar 基准之间。"
         }
       },
+      "review": {
+        "boundary_cases": "A single layer gives the original channel Haar moment. A one dimensional environment gives the system Haar ensemble. The actual Haar norm remains the comparator when the moment order exceeds the system dimension.",
+        "correspondence": {
+          "conclusion": "The square of the depolarizing moment norm is at most the square of the channel Haar moment norm after the specified layers, which is at most the square of the actual system Haar moment norm.",
+          "correspondence": "The Lean integrals compute coefficients of tensor powers on matrix units before averaging. The environment index sum implements the partial trace, matrix powers compose independent layer moments, and the double sum of entry moduli squared is the Hilbert–Schmidt norm squared.",
+          "definitions": "The three reference ensembles are unitary conjugation under Haar measure, partial trace after joint Haar conjugation with a fixed pure ancilla, and the deterministic trace to normalized identity channel. The moment averages a shared draw across the tensor copies.",
+          "hypotheses": "The system dimension, environment dimension, moment order, and number of sampled layers are positive integers. The layers are independent and identically distributed. Each Haar average uses probability measure, and the pure environment vector is a fixed basis vector.",
+          "reviewer": "site-review-7FGss8wa9pAdhPn8sRasRH6vYyh50ejHE6HMaDg0r-M",
+          "scope": "The target states the finite hierarchy and includes the lower inequality credited to the original authors. The same paper poses the two monotonicity comparisons separately in Equation B ninety-three. The upper endpoint is the actual Haar moment for all orders.",
+          "source_statement": "Page thirty-two of the fixed paper, Appendix B, Conjecture One, extends the hierarchy in Equation B ninety-two to all concatenation counts, orders, and dimensions. Its finite Haar upper comparison also appears in the caption to Figure Ten."
+        },
+        "dependencies": "The target imports Mathlib for finite matrices, topological unitary groups and Haar integration. The local compactness instance uses finite complex matrices and the closed unitary subtype. These constructions supply meaning to the target independently of any solution declaration.",
+        "domains": "All four parameters range over positive natural numbers. The matrices and both unitary groups are complex and use finite system and environment bases. The defining inequalities compare real squared Hilbert–Schmidt norms.",
+        "evidence": {
+          "audit_sha256": "9ea8ce81d7514754228ceca786ad37b95047884625b199a03864d9cc5e0045ba",
+          "owner_pull_request": 3,
+          "proposal_sha256": "bf4db4b17acc840aa673078524ec9e2971bf7810d007f02e3f2346ec71b11261"
+        },
+        "nonvacuity": "Every positive quadruple supplies the required indices and the first environmental basis vector. Both unitary groups contain the identity, their Haar probabilities have total mass one, and the matrix entry integrands are continuous on compact domains.",
+        "preparer": "site-publication-a467d57fde25166d912af003033be46b1708901c",
+        "reviewer": "site-review-7FGss8wa9pAdhPn8sRasRH6vYyh50ejHE6HMaDg0r-M",
+        "source_sha256": "d5fbf1da721ccccff2a4f1dc86ac3153d9618f00af445612f9b9ce68db3f8d1a",
+        "target_digest": "2795dc43c4c9830ccf0d074afa0ea3a687aa37e5f6f085c2d4aec8b73dbee882"
+      },
       "source": {
         "authors": [
           "Matthew Duschenes",
@@ -37,7 +61,7 @@
         "revision": "a467d57fde25166d912af003033be46b1708901c",
         "sha256": "d5fbf1da721ccccff2a4f1dc86ac3153d9618f00af445612f9b9ce68db3f8d1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2795dc43c4c9830ccf0d074afa0ea3a687aa37e5f6f085c2d4aec8b73dbee882"
     }
   }
