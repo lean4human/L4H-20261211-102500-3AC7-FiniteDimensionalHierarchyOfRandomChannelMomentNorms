@@ -34,11 +34,11 @@
         "locator": "Appendix B, Conjecture One, page thirty-two, Equation B ninety-two and the sentence immediately following it.",
         "path": "README.md",
         "prior_credit": "The four authors posed the finite-dimensional hierarchy in Appendix B. They proved the Depolarize lower bound using trace preservation in Proposition One and Equation B ninety-four. Theorem One, part three, proves an asymptotic comparison.",
-        "revision": "51736466675b7fe2f8115deafb73b681d1066c40",
-        "sha256": "b81f632572e3140d19011d6d10b0f91076899bb0ebbb32927e49b7fefe369154"
+        "revision": "67a8cfeb73a5f432f75a457dd359ab4b75dc5e21",
+        "sha256": "aa320bebabc948d15c9b1757e987bf640449500b8dedf145b716fc14b25b8174"
       },
       "state": "preparing",
-      "target_digest": "9f6c4792dab7a08f6677c2831f417f9bc59f9b093a0cde63d390d276e7d76f1b"
+      "target_digest": "c82b3335fdc390cc2c92cf91ffbe27c2d8d18d8986e57131b4d37898cf148e8e"
     }
   }
 }
