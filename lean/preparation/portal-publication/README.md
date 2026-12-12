@@ -43,7 +43,7 @@ Location: Appendix B, Conjecture One, page thirty-two, Equation B ninety-two and
 
 The four authors posed the finite-dimensional hierarchy in Appendix B. They proved the Depolarize lower bound using trace preservation in Proposition One and Equation B ninety-four. Theorem One, part three, proves an asymptotic comparison.
 
-Previous manuscript commit: `51736466675b7fe2f8115deafb73b681d1066c40`
+Previous manuscript commit: `67a8cfeb73a5f432f75a457dd359ab4b75dc5e21`
 
 ## 中文题面
 

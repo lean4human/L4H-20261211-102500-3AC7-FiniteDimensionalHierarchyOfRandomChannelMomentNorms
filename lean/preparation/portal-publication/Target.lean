@@ -2,6 +2,12 @@ import Mathlib
 
 open Matrix MeasureTheory TopologicalSpace
 
+local instance unitaryGroupLocallyCompact (n : Type*) [Fintype n] [DecidableEq n] :
+    LocallyCompactSpace (Matrix.unitaryGroup n ℂ) := by
+  letI : LocallyCompactSpace (Matrix n n ℂ) :=
+    inferInstanceAs (LocallyCompactSpace (n → n → ℂ))
+  exact (isClosed_unitary (R := Matrix n n ℂ)).locallyCompactSpace
+
 def wishpool_target_prop : Prop :=
   ∀ (d e t k : ℕ) (_hd : 0 < d) (he : 0 < e) (_ht : 0 < t) (_hk : 0 < k),
     let ancilla : Fin e := ⟨0, he⟩
